@@ -1,1 +1,2 @@
-Welcome to the ROS wiki!
+Several of the devices require sudo access. You can run sudo commands without being prompted for the password by `sudo visudo -f /etc/sudoers.d/90-cloudimg-ubuntu` and adding a line like `<your username> ALL=(ALL) NOPASSWD:ALL` to the end.
+
