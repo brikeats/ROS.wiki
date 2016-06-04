@@ -1,0 +1,1 @@
+Start kinect with `roslaunch openni_launch openni.launch` and `rosrun camera_calibration cameracalibrator.py --size 8x6 --square 0.028 image:=/camera/rgb/image_raw camera:=/camera/rgb/` where the `--size` is the number of inside corners in the grid, and `--square` is in meters.
