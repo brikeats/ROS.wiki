@@ -4,6 +4,8 @@ When the pan-tilt node is initialized, you must specify the pan servo pin number
 
 The pan-tilt should accept messages to set the servo speed/acceleration. They can be specified manually (as a set of 4 floating point values), but there should be a number of preset speed/acceleration settings saved as yaml files in a calibration directory (`~/.ros`). These settings should be given descriptive names -- `twitchy.yaml`, `attentive.yaml`, `sleepy.yaml`, etc -- so that you can set the "mood" by name.
 
+Eventually, I will need to come up with a way to decide, given a time series of detected objects (x, y, class, maybe z), how hard to torque. ...or could make this a reinforcement learning problem.
+
 
 
 
