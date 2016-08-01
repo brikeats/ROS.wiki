@@ -56,6 +56,7 @@ It doesn't actually publish anything, but rather uses the servo driver's action 
 ## Servo Driver
 The low-level driver to set the PWM target. In the case of the maestro, we also need to set hardware controlled speed and acceleration. I will set the speed and accel to 0 (unlimited), and trust the above nodes to implement appropriate control.
 
+Note that the maestro ROS driver only works if the board mode is set to "USB dual port". This can be done in the Maestro control center > Serial Settings tab. Select "USB dual port" and click "Apply Settings." TODO: is there a way to do this programmatically?
 
 
 
