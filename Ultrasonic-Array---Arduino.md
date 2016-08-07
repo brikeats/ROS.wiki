@@ -8,3 +8,4 @@ Eventually I will want to add 1) the ability to select which order the readings 
 
 I've found that I can't compile on the pi without X11, trying the instructions [here](http://playground.arduino.cc/Main/Headless).
 http://robokitchen.tumblr.com/post/98340595745/arduino-continuous-integration
+https://github.com/sudar/Arduino-Makefile/
