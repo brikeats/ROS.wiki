@@ -6,3 +6,4 @@ I introduce a node called "ultransonic_array" that runs on the pi and communicat
 
 Eventually I will want to add 1) the ability to select which order the readings are acquired in, and 2) control over any servos that the sensors are mounted upon. In this way, readings can be focused on a direction of interest, e.g., the direction of travel. For now, the readings are acquired in a constant clockwise order. 
 
+I've found that I can't compile on the pi without X11, trying the instructions [here](http://playground.arduino.cc/Main/Headless).
