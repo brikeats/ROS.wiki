@@ -2,4 +2,4 @@ Several of the devices require sudo access. You can run sudo commands without be
 
 -----
 
-A good marker system is [here](http://wiki.ros.org/ar_track_alvar). I'll be using these markers as a crutch while working on mapping and navigation-related stuff.
+A good marker system is [here](http://wiki.ros.org/ar_track_alvar). I'll be using these markers as beacons while working on mapping and navigation-related stuff.
