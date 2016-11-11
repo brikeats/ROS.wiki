@@ -1,0 +1,4 @@
+The freiburg group's didn't work, so I'm going with [this one](https://github.com/felixendres/rgbdslam_v2). From `workspace/src` do `git clone https://github.com/felixendres/rgbdslam_v2.git`, `source devel/setup.bash`, `rosdep install rgbdslam`, and, from the workspace directory, `catkin_make`. Note that although the git repo is named rgbdslam_v2, the ROS package name is `rgbslam`. 
+
+
+[This guy has it](http://sauravag.com/2016/10/how-to-setup-kinect-with-ros-and-rgbd-slam/). However, it does not compile right with opencv 3. I uninstalled opencv 3 with `sudo apt-get autoremove opencv-data`, `git clone https://github.com/opencv/opencv.git`, and the usual cmake build. I get a problem with mismatched hash on a 3rd party file, the fix is to download [this file](https://github.com/opencv/opencv_3rdparty/blob/ippicv/master_20151201/ippicv/ippicv_linux_20151201.tgz) and put in `opencv/3rdparty/ippicv/downloads/linux-808b791a6eac9ed78d32a7666804320e`. 
