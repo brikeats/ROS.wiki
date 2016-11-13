@@ -6,6 +6,4 @@ I introduce a node called "ultransonic_array" that runs on the pi and communicat
 
 Eventually I will want to add 1) the ability to select which order the readings are acquired in, and 2) control over any servos that the sensors are mounted upon. In this way, readings can be focused on a direction of interest, e.g., the direction of travel. For now, the readings are acquired in a constant clockwise order. 
 
-I've found that I can't compile on the pi without X11, trying the instructions [here](http://playground.arduino.cc/Main/Headless).
-http://robokitchen.tumblr.com/post/98340595745/arduino-continuous-integration
-https://github.com/sudar/Arduino-Makefile/
+I'm using [these ultrasonic rangefinders](http://www.robotshop.com/en/seeedstudio-ultrasonic-range-finder.html). They have a maximum range of 4 meters, which means that we may need to wait up to 11800 us for the echo.
