@@ -1,0 +1,1 @@
+Install gazebo as per [this page](http://gazebosim.org/tutorials?tut=ros_installing&cat=connect_ros).
