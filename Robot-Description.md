@@ -1,0 +1,1 @@
+I've added some URDF files describing the physical characteristics of my robot. Also included in the repo are a few mesh files describing the sensors, kinect, and irregularly shaped robot part. These were created in Sketchup and exported as `.dae` files. The kinect model is from [tutlebot description](https://github.com/turtlebot/turtlebot/tree/kinetic/turtlebot_description).
