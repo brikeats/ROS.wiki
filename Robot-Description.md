@@ -1,1 +1,3 @@
-I've added some URDF files describing the physical characteristics of my robot. Also included in the repo are a few mesh files describing the sensors, kinect, and irregularly shaped robot part. These were created in Sketchup and exported as `.dae` files. The kinect model is from [tutlebot description](https://github.com/turtlebot/turtlebot/tree/kinetic/turtlebot_description).
+I've added some URDF files describing the physical characteristics of my robot. Also included in the repo are a few mesh files describing the sensors, kinect, and irregularly shaped robot parts. These were created in Sketchup and exported as `.dae` files. The kinect model is from [tutlebot description](https://github.com/turtlebot/turtlebot/tree/kinetic/turtlebot_description).
+
+Organize files such that they will work with gazebo [as described here](http://gazebosim.org/tutorials?tut=model_structure&cat=build_robot).
