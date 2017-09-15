@@ -1,0 +1,52 @@
+# ROS on Ubuntu 16.04 for Raspberry Pi 3
+
+* download image [from here](https://ubuntu-mate.org/raspberry-pi/ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz)
+* `cd Downloads`
+* Put tiny sd card into adapter, insert into laptop.
+* use gparted GUI to delete existing partitions, and create a new maximally-sized ext4 partition
+* assuming the card is mounted to `/dev/sdb/`, `xzcat ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz | sudo dd bs=4M of=/dev/sdb`. This copy operation will take a few minutes, and gives no feedback while running.
+
+Hook up peripherals to pi -- hdmi display (TV), usb keyboard -- then plug it in to a 5V power supply. This copy operation will take a few minutes, and gives no feedback while running.Follow the wizard to set up wifi, create usrer name, etc.  
+
+`sudo apt-get update`
+`sudo apt-get upgrade`
+
+Install wifi following [the instructions here:](https://www.raspberrypi.org/forums/viewtopic.php?f=26&t=27201):
+
+`sudo apt-get install wireless-tools wpasupplicant`
+`sudo apt-get install openssh-server`
+
+Edit `/etc/hosts` and append the new hostname to the 127.0.0.1 line so it reads `127.0.0.1 localhost raspberrypi`. 
+
+Unplug the pi, remove the ethernet, plug it back in. Should be connected to wifi! I edited my laptop's `/etc/hosts` to have a line `192.168.0.102 raspberrypi`. Can now connect with `ssh raspberry pi`. Note that the pi won't work at 5ghz wifi, your router must be set to 2.4ghz.
+
+Set up public key authentication: 
+* run `ssh-keygen -t rsa` to generate a key if you don't already have one. Don't overwrite old key file (answer no when prompted).
+Log on to pi and run:
+* `touch ~/.ssh/authorized_keys`
+* `cat ~/id_rsa.pub >> ~/.ssh/authorized_keys`
+* `rm ~/id_rsa.pub`
+
+One could now set a static ip address with the [instructions here](https://www.modmypi.com/blog/tutorial-how-to-give-your-raspberry-pi-a-static-ip-address). However, I used the router settings to reserve and IP address for the raspberry pi.
+
+Note that a raspberry pi 3 with ubuntu 16.04 boots in only 30 sec.
+
+
+## ROS
+
+* Followed the directions [here](http://wiki.ros.org/kinetic/Installation/Ubuntu)
+* `sudo apt-get install ros-kinectic-openni-launch` to control the kinect. Also installs many dependencies.
+* `sudo rosdep init`, `sudo rosdep fix-permissions`, `rosdep update`
+* Clone this repo, change to `ROS/workspace/`, initialize ROS with `source /opt/ros/kinetic/setup.bash`, and build the workspace with `catkin_make`. 
+* Edit your `.bashrc` to add the lines 
+
+    source /opt/ros/kinetic/setup.bash
+    source /home/brian/ROS/workspace/devel/setup.bash
+
+## Arduino
+
+`sudo usermod -a -G dialout brian`
+`sudo chmod a+rw /dev/ttyUSB0`
+
+## Root
+It is convenient to allow for passwordless `sudo`. Run `sudo visudo` and add the line `brian ALL=(ALL) NOPASSWD:ALL` to the end. Make sure the ROS is properly initialize for root `sudo cp ~/.bashrc /root/` In an ROS launch file, specify the "launch-prefix" like so, `<node pkg="my_pkg" type="my_node" name="my_super_node" launch-prefix="sudo"/>`. 
