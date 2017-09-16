@@ -65,4 +65,4 @@ Now, in order to start the robot, plug in the raspberry pi, wait 30 seconds, `ss
 `sudo chmod a+rw /dev/ttyUSB0`
 
 ## Root
-It is convenient to allow for passwordless `sudo`. Run `sudo visudo` and add the line `brian ALL=(ALL) NOPASSWD:ALL` to the end. Make sure the ROS is properly initialize for root `sudo cp ~/.bashrc /root/` In an ROS launch file, specify the "launch-prefix" like so, `<node pkg="my_pkg" type="my_node" name="my_super_node" launch-prefix="sudo"/>`. 
+It is convenient to allow for passwordless `sudo`. Run `sudo visudo` and add the line `brian ALL=(ALL) NOPASSWD:ALL` to the end. Make sure the ROS is properly initialize for root `sudo cp ~/.bashrc /root/` In an ROS launch file, specify the "launch-prefix" like so, `<node pkg="my_pkg" type="my_node" name="my_super_node" launch-prefix="sudo"/>`. However, I couldn't figure out how to get `sudo -E rosrun` working; even with the `-E` flag, I'm getting `rosrun: command not found`. My ugly workaround is to do everything on the pi as root, I added `sudo bash` to the bottom of `brian`'s `.bashrc`.
