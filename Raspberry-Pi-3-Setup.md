@@ -1,5 +1,7 @@
 # ROS on Ubuntu 16.04 for Raspberry Pi 3
 
+## Ubuntu install
+
 * download image [from here](https://ubuntu-mate.org/raspberry-pi/ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz)
 * `cd Downloads`
 * Put tiny sd card into adapter, insert into laptop.
@@ -18,7 +20,7 @@ Install wifi following [the instructions here:](https://www.raspberrypi.org/foru
 
 Edit `/etc/hosts` and append the new hostname to the 127.0.0.1 line so it reads `127.0.0.1 localhost raspberrypi`. 
 
-Unplug the pi, remove the ethernet, plug it back in. Should be connected to wifi! I edited my laptop's `/etc/hosts` to have a line `192.168.0.102 raspberrypi`. Can now connect with `ssh raspberry pi`. Note that the pi won't work at 5ghz wifi, your router must be set to 2.4ghz.
+Unplug the pi, and plug it back in. Should be connected to wifi! I edited my laptop's `/etc/hosts` to have a line `192.168.0.102 raspberrypi`. Can now connect with `ssh raspberry pi`. Note that the pi won't work at 5ghz wifi, your router must be set to 2.4ghz.
 
 Set up public key authentication: 
 * run `ssh-keygen -t rsa` to generate a key if you don't already have one. Don't overwrite old key file (answer no when prompted).
@@ -42,6 +44,20 @@ Note that a raspberry pi 3 with ubuntu 16.04 boots in only 30 sec.
 
     source /opt/ros/kinetic/setup.bash
     source /home/brian/ROS/workspace/devel/setup.bash
+
+Also need to set `ROS_IP` on all computers that will be connecting to the master node on the raspberry pi. On ubuntu, you can get your ip address with `ip route get 8.8.8.8 | awk '{print $NF; exit}'`, so on my Ubuntu laptop, I added a line like `export ROS_IP="$(ip route get 8.8.8.8 | awk '{print $NF; exit}')"` to a script in my `PATH`. I created an executable bash script in my `PATH` named `rospi_init` with the following contents
+
+    source /opt/ros/kinetic/setup.bash
+    source ~/robotics_code/ROS/workspace/devel/setup.bash
+    export ROS_MASTER_URI=http://raspberrypi:11311/
+    export ROS_IP="$(ip route get 8.8.8.8 | awk '{print $NF; exit}')"
+
+Now, in order to start the robot, plug in the raspberry pi, wait 30 seconds, `ssh raspberrypi`, start `roscore` on the pi. In a separate terminal on my laptop, `source rospi_init`. If all goes well, `rostopic list` should produce output
+
+    /rosout
+    /rosout_agg
+
+
 
 ## Arduino
 
