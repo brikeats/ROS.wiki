@@ -2,4 +2,5 @@ The freiburg group's didn't work, so I'm going with [this one](https://github.co
 
 ### Laptop Setup
 
-I was getting some weird vtk errors when I tried to build the workspace, `sudo apt install python-vtk`. Fixed it. `sudo apt-get install ros-kinetic-ar-track-alvar` `sudo apt-get install ros-kinetic-image-geometry` are dependencies of `marker_viz`. [TODO: put this in the cmake file.] 
+I was getting some weird vtk errors when I tried to build the workspace, `sudo apt install python-vtk`. Fixed it. `sudo apt-get install ros-kinetic-ar-track-alvar` `sudo apt-get install ros-kinetic-image-geometry` are dependencies of `marker_viz`. [TODO: put this in the cmake file.] Still geting an error while compiling `rgbdslam_v2`. Fixed the cmake file `rgbdslam_v2/CMakeLists.txt` by adding a line like set `(CMAKE_CXX_STANDARD 11)` near the top.
+
