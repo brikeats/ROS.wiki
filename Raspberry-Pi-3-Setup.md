@@ -13,6 +13,8 @@ Hook up peripherals to pi -- hdmi display (TV), usb keyboard -- then plug it in 
 `sudo apt-get update`
 `sudo apt-get upgrade`
 
+Ubuntu 16.04 has automatically scheduled updates by default. This is a problem, since I don't want to be using resources to upgrade packages when I start up a robot. [Disable these with](https://github.com/boxcutter/ubuntu/issues/73) `sudo systemctl disable apt-daily.service` and `sudo systemctl disable apt-daily.timer`.
+
 Install wifi following [the instructions here:](https://www.raspberrypi.org/forums/viewtopic.php?f=26&t=27201):
 
 `sudo apt-get install wireless-tools wpasupplicant`
