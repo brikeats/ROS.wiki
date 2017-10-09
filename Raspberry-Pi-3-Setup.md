@@ -59,7 +59,7 @@ Now, in order to start the robot, plug in the raspberry pi, wait 30 seconds, `ss
     /rosout
     /rosout_agg
 
-
+I generally develop on my laptop and push new code to the pi with `rsync -a <local_dir> raspberrypi:~`. It's probably a good idea when first setting up the pi to delete the `devel` and `build` folders in the ROS workspace, and build from scratch with `catkin_make`. Pretty sure it's safe thereafter to move python scripts around with `rsync`. For C++ source files, I'll probably need to set up an automated build on the pi...
 
 ## Arduino
 
