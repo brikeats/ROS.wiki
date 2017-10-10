@@ -40,10 +40,10 @@ Note that a raspberry pi 3 with ubuntu 16.04 boots in only 30 sec.
 
 * Followed the directions [here](http://wiki.ros.org/kinetic/Installation/Ubuntu)
 * `sudo apt-get install ros-kinectic-openni-launch` to control the kinect. Also installs many dependencies.
-* Some of my packages don't have dependencies set up right. To get the catkin build to work, I had to `sudo apt install ros-kinetic-ar-track-alvar`, `sudo apt install ros-kinetic-octomap`, `sudo apt install ros-kinetic-libg2o`.
+* Some of my packages don't have dependencies set up right. To get the catkin build to work, I had to `sudo apt install ros-kinetic-ar-track-alvar`, `sudo apt install ros-kinetic-octomap`, `sudo apt install ros-kinetic-libg2o`, `sudo apt install xacro`, `sudo apt install ros-kinetic-joint-state-publisher`, `sudo apt install ros-kinetic-robot-state-publisher`.
 * There's some [weird error](https://answers.ros.org/question/230794/install-rgbdslam-on-arm/) compiling rgbdslam on raspberry pi. I had to edit `src/rgbdslam_v2/external/SiftGPU/makefile` on the pi and comment out lines 19 and 20 (`siftgpu_enable_sse` and `siftgpu_sse_options`).
 * `sudo rosdep init`, `sudo rosdep fix-permissions`, `rosdep update`
-* Clone this repo, change to `ROS/workspace/`, initialize ROS with `source /opt/ros/kinetic/setup.bash`, and build the workspace with `catkin_make`. I got weird random build errors unless I did `catkin_make -j1`, but the build never finishes on the pi (it's paging memory). In the end, I compiled on the laptop and just rsynced everything to the pi. I kinda doubt this will work with rgbdslam -- it probably has to be built on ARM...
+* Clone this repo, change to `ROS/workspace/`, initialize ROS with `source /opt/ros/kinetic/setup.bash`, and build the workspace with `catkin_make`. I got weird random build errors unless I did `catkin_make -j1`, but the build never finishes on the pi (it's paging memory). In the end, I compiled on the laptop and just rsynced everything to the pi. I kinda doubt this will work for rgbdslam -- it probably has to be built on ARM...
 * Edit your `.bashrc` to add the lines 
 
     source /opt/ros/kinetic/setup.bash
