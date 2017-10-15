@@ -33,6 +33,8 @@ Log on to pi and run:
 
 One could now set a static ip address with the [instructions here](https://www.modmypi.com/blog/tutorial-how-to-give-your-raspberry-pi-a-static-ip-address). However, I used the router settings to reserve and IP address for the raspberry pi.
 
+https://expresshosting.net/ssh-hanging-authentication/
+
 Note that a raspberry pi 3 with ubuntu 16.04 boots in only 30 sec.
 
 
