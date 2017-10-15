@@ -33,10 +33,9 @@ Log on to pi and run:
 
 One could now set a static ip address with the [instructions here](https://www.modmypi.com/blog/tutorial-how-to-give-your-raspberry-pi-a-static-ip-address). However, I used the router settings to reserve and IP address for the raspberry pi.
 
-https://expresshosting.net/ssh-hanging-authentication/
-
 Note that a raspberry pi 3 with ubuntu 16.04 boots in only 30 sec.
 
+At some point, `ssh` was hanging immediately upon authentication -- it wouldn't even respond to control-C. The fix was [as shown here](https://expresshosting.net/ssh-hanging-authentication/): add `IPQoS 0x00` to the bottom of the files `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`. I had to plug it into ethernet in order to do this.
 
 ## ROS
 
@@ -63,7 +62,7 @@ Now, in order to start the robot, plug in the raspberry pi, wait 30 seconds, `ss
     /rosout
     /rosout_agg
 
-I generally develop on my laptop and push new code to the pi with `rsync -a <local_dir> raspberrypi:~`. It's probably a good idea when first setting up the pi to delete the `devel` and `build` folders in the ROS workspace, and build from scratch with `catkin_make`. Pretty sure it's safe thereafter to move python scripts around with `rsync`. For C++ source files, I'll probably need to set up an automated build on the pi...
+I generally develop on my laptop and push new code to the pi with `rsync -a <local_dir> raspberrypi:~`, e.g., `rsync -av robotics_code raspberrypi:~`. It's probably a good idea when first setting up the pi to delete the `devel` and `build` folders in the ROS workspace, and build from scratch with `catkin_make`. Pretty sure it's safe thereafter to move python scripts around with `rsync`. For C++ source files, I'll probably need to set up an automated build on the pi...
 
 ## Arduino
 
