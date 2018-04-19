@@ -1,0 +1,13 @@
+How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
+
+## Initial Setup
+
+* **Plug in peripherals** You don't really need a mouse, but you need to plug a keyboard into the USB port for initial setup. My USB monitor did not work when -- you need an HDMI monitor.
+* **Plug everything in, turn on the power**
+* The first boot will print installation instructions and put you in a terminal. **Follow the on screen instructions** `cd NVIDIA-INSTALLER`, `sudo ./installer.sh` (password is `nvidia`). When it's done, `sudo reboot now`.
+* **Setup your wifi** using the GUI.
+* **Update** `sudo apt update`, `sudo apt-get upgrade`.
+* **Change `nvidia` user's password** for security purposes
+* **Create a user for yourself** `sudo adduser brian` Add yourself to the sudoers group `usermod -aG sudo brian` Log out and back in again. 
+* **Turn off wifi power saving**, it makes ssh connections slow and unstable. `iw dev wlan0 set power_save off`
+* Make sure you can ssh to/from laptop. 
