@@ -9,5 +9,5 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * **Update** `sudo apt update`, `sudo apt-get upgrade`.
 * **Change `nvidia` user's password** for security purposes
 * **Create a user for yourself** `sudo adduser brian` Add yourself to the sudoers group `usermod -aG sudo brian` Log out and back in again. 
-* **Turn off wifi power saving**, it makes ssh connections slow and unstable. `iw dev wlan0 set power_save off`
+* **Turn off wifi power saving**, it makes ssh connections slow and unstable. `sudo iw dev wlan0 set power_save off`
 * Make sure you can ssh to/from laptop. 
