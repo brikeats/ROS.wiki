@@ -42,5 +42,5 @@ pip install --user typing
 git clone https://github.com/pytorch/pytorch.git
 git submodule update --init
 cd pytorch
-pip install --user .
+python setup.py install --user
 ```
