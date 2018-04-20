@@ -35,3 +35,12 @@ source /opt/ros/indigo/setup.bash
 export ROS_MASTER_URI=http://raspberrypi:11311
 export ROS_IP=`hostname -I`
 ```
+## Pytorch
+```
+sudo apt install python-pip
+pip install --user typing
+git clone https://github.com/pytorch/pytorch.git
+git submodule update --init
+cd pytorch
+pip install --user .
+```
