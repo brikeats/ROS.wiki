@@ -9,6 +9,24 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * **Update** `sudo apt update`, `sudo apt-get upgrade`. This will take a while.
 * **Change passwords** of users `nvidia` and `ubuntu` for security purposes (with `passwd`)
 * **Create a user for yourself** `sudo adduser brian` Add yourself to the sudoers group `usermod -aG sudo brian` Log out and back in again. 
+
+## ROS Install
+
+Here's a convenient repo to install base ROS for you:
+
+`git clone https://github.com/jetsonhacks/installROSTX2.git`
+`cd installROSTX2`
+`./updateRepositories`
+`./installROS.sh`
+
+I want to use the kinect, so `sudo apt-get install ros-kinetic-openni-launch`.
+
+Add to `.bashrc`
+```
+source /opt/ros/indigo/setup.bash
+export ROS_MASTER_URI=http://raspberrypi:11311
+export ROS_IP=`hostname -I`
+```
 * **Turn off wifi power saving**, it makes ssh connections slow and unstable. `sudo iw dev wlan0 set power_save off` does it, but it gets reset when the wifi reconnects (eg, on boot). [To make it permanent](https://unix.stackexchange.com/questions/269661/how-to-turn-off-wireless-power-management-permanently), `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf` and change the line to `wifi.powersave = 2`.
 * Set up public key auth. Make sure you can ssh to/from laptop. 
 * Assign a static ip to the tx2 via the router
