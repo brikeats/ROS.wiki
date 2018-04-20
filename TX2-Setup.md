@@ -10,6 +10,13 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * **Change passwords** of users `nvidia` and `ubuntu` for security purposes (with `passwd`)
 * **Create a user for yourself** `sudo adduser brian` Add yourself to the sudoers group `usermod -aG sudo brian` Log out and back in again. 
 
+* **Turn off wifi power saving**, it makes ssh connections slow and unstable. `sudo iw dev wlan0 set power_save off` does it, but it gets reset when the wifi reconnects (eg, on boot). [To make it permanent](https://unix.stackexchange.com/questions/269661/how-to-turn-off-wireless-power-management-permanently), `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf` and change the line to `wifi.powersave = 2`.
+* Set up public key auth. Make sure you can ssh to/from laptop. 
+* Assign a static ip to the tx2 via the router
+* Edit `/etc/hostname` on the tx2 to give it a better name. Takes effect on reboot
+* Edit `/etc/hosts` on laptop to give the tx2's IP address a human readable name
+* Disable `ubuntu` and `nvidia` accounts: `sudo usermod --expiredate 1 nvidia` `sudo usermod --expiredate 1 ubuntu`. You can re-enable them with `sudo usermod --expiredate -1 nvidia`
+
 ## ROS Install
 
 Here's a convenient repo to install base ROS for you:
@@ -27,9 +34,3 @@ source /opt/ros/indigo/setup.bash
 export ROS_MASTER_URI=http://raspberrypi:11311
 export ROS_IP=`hostname -I`
 ```
-* **Turn off wifi power saving**, it makes ssh connections slow and unstable. `sudo iw dev wlan0 set power_save off` does it, but it gets reset when the wifi reconnects (eg, on boot). [To make it permanent](https://unix.stackexchange.com/questions/269661/how-to-turn-off-wireless-power-management-permanently), `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf` and change the line to `wifi.powersave = 2`.
-* Set up public key auth. Make sure you can ssh to/from laptop. 
-* Assign a static ip to the tx2 via the router
-* Edit `/etc/hostname` on the tx2 to give it a better name. Takes effect on reboot
-* Edit `/etc/hosts` on laptop to give the tx2's IP address a human readable name
-* Disable `ubuntu` and `nvidia` accounts: `sudo usermod --expiredate 1 nvidia` `sudo usermod --expiredate 1 ubuntu`. You can re-enable them with `sudo usermod --expiredate -1 nvidia`
