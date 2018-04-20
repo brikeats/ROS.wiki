@@ -14,3 +14,4 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * Assign a static ip to the tx2 via the router
 * Edit `/etc/hostname` on the tx2 to give it a better name. Takes effect on reboot
 * Edit `/etc/hosts` on laptop to give the tx2's IP address a human readable name
+* Disable `ubuntu` and `nvidia` accounts: `sudo usermod --expiredate 1 nvidia` `sudo usermod --expiredate 1 ubuntu`. You can re-enable them with `sudo usermod --expiredate -1 nvidia`
