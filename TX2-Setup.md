@@ -14,3 +14,4 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * Assign a static ip to the tx2 via the router
 * Edit `/etc/hostname` on the tx2 to give it a better name. Takes effect on reboot
 * Edit `/etc/hosts` on laptop to give the tx2's IP address a human readable name
+* Install jetson jetpack using the [instructions here](https://www.youtube.com/watch?v=D7lkth34rgM)
