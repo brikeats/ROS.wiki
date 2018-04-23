@@ -35,8 +35,7 @@ I want to use the kinect, so `sudo apt-get install ros-kinetic-openni-launch`.
 Add to `.bashrc`
 ```
 source /opt/ros/indigo/setup.bash
-export ROS_MASTER_URI=http://raspberrypi:11311
-export ROS_IP=`hostname -I`
+export ROS_MASTER_URI=http://tx2:11311
 ```
 ## Pytorch
 ```
