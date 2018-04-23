@@ -8,15 +8,18 @@ How-to guide for setting up a Nvidia TX2 for computer vision and robotics.
 * Install jetson jetpack using the [instructions here](https://www.youtube.com/watch?v=D7lkth34rgM). These instructions report the install of `JetPack-L4T-3.2`. Near the end of the flashing-to-TX2 step, it'll get stuck on "determining target ip". Setup your wifi using the GUI to complete the installation.
 * **Update** `sudo apt update`. I had problem with cuda PUB_KEY [as described here](https://devtalk.nvidia.com/default/topic/1030999/fresh-install-of-the-new-jetpack-with-errors/?offset=3). The fix is `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F60F4B3D7FA2AF80` before the `update`. **DO NOT RUN `sudo apt-get upgrade`, IT BREAKS CUDA`
 * **Change passwords** of users `nvidia` and `ubuntu` for security purposes (with `passwd`)
-* **Create a user for yourself** `sudo adduser brian` Add yourself to the sudoers group `usermod -aG sudo brian` Log out and back in again. 
-
 * **Turn off wifi power saving**, it makes ssh connections slow and unstable. `sudo iw dev wlan0 set power_save off` does it, but it gets reset when the wifi reconnects (eg, on boot). [To make it permanent](https://unix.stackexchange.com/questions/269661/how-to-turn-off-wireless-power-management-permanently), `sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf` and change the line to `wifi.powersave = 2`.
 * Set up public key auth. Make sure you can ssh to/from laptop. 
 * Assign a static ip to the tx2 via the router
 * Edit `/etc/hostname` on the tx2 to give it a better name. Takes effect on reboot
 * Edit `/etc/hosts` on laptop to give the tx2's IP address a human readable name
-* Disable `ubuntu` and `nvidia` accounts: `sudo usermod --expiredate 1 nvidia` `sudo usermod --expiredate 1 ubuntu`. You can re-enable them with `sudo usermod --expiredate -1 nvidia`
-* There are several tools in `/home/nvidia` that are handy; copy them to your home directory.
+* Disable `ubuntu` account: `sudo usermod --expiredate 1 ubuntu`. You can re-enable them with `sudo usermod --expiredate -1 ubuntu`
+
+Your default user is `nvidia`. I had a hard time changing the username...it's easiest to just keep it as `nvidia` and add to laptop `.ssh/config`:
+```
+Host tx2
+    User nvidia
+```
 
 ## ROS Install
 
